@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess Board</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            line-height: 1.8;
+            font-size: 24px;
+        }
+        label {
+            /* Ensures uniform spacing to look like a grid */
+            display: inline-block;
+            width: 30px;
+            text-align: center;
+            font-style: italic; /* The image text looks slightly italicised */
+        }
+        .footer-text {
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            font-size: 20px;
+            margin-top: 30px;
+            font-style: normal;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        // User story 1: Create a function print(data)
+        function print(data) {
+            let label = document.createElement("label");
+            label.innerHTML = data;
+            document.body.appendChild(label);
+        }
+
+        // User story 2: Create a function newLine()
+        function newLine() {
+            let br = document.createElement("br");
+            document.body.appendChild(br);
+        }
+
+        // User story 3: Declare a variable board_size
+        let board_size = 8;
+
+        // User story 4: Create a chessboard grid
+        for (let row = 0; row < board_size; row++) {
+            for (let col = 0; col < board_size; col++) {
+                if ((row + col) % 2 === 0) {
+                    print("*");
+                } else {
+                    print("#");
+                }
+            }
+            newLine(); // Next line after each row
+        }
+
+        // Adding the bottom text as shown in the image
+        newLine();
+        let footerText = document.createElement("div");
+        footerText.className = "footer-text";
+        footerText.innerHTML = `Chess Board ( ${board_size} x ${board_size} )`;
+        document.body.appendChild(footerText);
+
+    </script>
+</body>
+</html>
